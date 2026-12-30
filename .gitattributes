@@ -1,0 +1,2 @@
+# startup.sh는 file()로 그대로 VM에 넘어가므로 Windows에서도 LF를 유지한다.
+* text=auto eol=lf

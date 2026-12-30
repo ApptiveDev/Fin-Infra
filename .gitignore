@@ -1,0 +1,23 @@
+# 프로바이더와 모듈 캐시
+.terraform/
+
+# state와 백업. state는 GCS backend에만 둔다.
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# 실제 변수 파일과 저장한 plan
+*.tfvars
+!*.tfvars.example
+*.tfplan
+tfplan
+
+# 인증 파일(서비스 계정 키 등)
+*.json
+
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
