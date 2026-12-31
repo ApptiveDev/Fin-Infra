@@ -1,0 +1,32 @@
+name: Terraform check
+
+# 운영 인증과 state 없이 형식과 문법만 확인한다. 외부 PR에서도 안전하게 돈다.
+# plan과 apply는 README의 절차대로 권한 있는 사람이 로컬에서 실행한다.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.3
+
+      - name: Format
+        run: terraform fmt -check -recursive
+
+      - name: Init without backend
+        run: terraform init -backend=false -input=false
+
+      - name: Validate
+        run: terraform validate
