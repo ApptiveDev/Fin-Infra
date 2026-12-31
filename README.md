@@ -83,5 +83,5 @@ gcloud sql users create fin_collector --instance fin-postgres --project y-fin-pr
 
 WIF는 `repo:ApptiveDev/<저장소>:environment:prod` 주체만 받습니다. 그래서 Environment `prod`의 배포 브랜치 제한이 운영 계정을 쓸 수 있는 브랜치를 정합니다.
 
-- Fin-BE: `release`만 허용합니다.
-- Fin-API: 예약 수집이 기본 브랜치에서 시작해 `release` 코드를 체크아웃하므로 `main`을 허용합니다. 수동 승인을 걸면 예약 수집이 멈춥니다.
+- Fin-BE, Fin-API 모두 `release`만 허용합니다.
+- Fin-API의 예약 실행은 기본 브랜치(main)에서 돌기 때문에, 운영 수집은 `release` 브랜치 실행을 따로 띄웁니다(Fin-API#28). 수동 승인을 걸면 예약 수집이 멈추므로 승인자는 두지 않습니다.
